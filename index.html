@@ -1,73 +1,199 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nirva24 · Local demo</title>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nirva24 · Medicine comparison</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6ef;color:#153c36;font:16px/1.55 system-ui}main{max-width:880px;margin:auto;padding:24px}
-header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{border-bottom:1px solid #cad8cf;padding-bottom:18px}h1{font:normal clamp(34px,6vw,58px)/1.1 Georgia;margin:36px 0 10px}
-article,form{background:white;padding:22px;margin:18px 0;border:1px solid #d5e1d8;border-radius:18px}
-label{flex:1;min-width:115px;font-weight:600}input{width:100%;margin-top:6px}
-button,input{font:inherit;border:1px solid #b4ccc1;border-radius:10px;padding:10px 14px}button{background:#155e50;color:white;cursor:pointer}button:hover{background:#093b31}
-small{color:#49645c}section{padding:14px 0;border-top:1px solid #dae6df;margin-top:14px}strong{font-size:21px}#error{color:#992821}
+*{box-sizing:border-box}
+:root{--ink:#123f39;--green:#086956;--line:#e1e8e3;--muted:#607571}
+body{margin:0;background:#f6f8f5;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:white;border-bottom:1px solid var(--line)}
+main,nav{width:min(1120px,92%);margin:auto}
+nav,.row,.brand,.step,.item,.actions{display:flex;align-items:center;gap:12px}
+nav,.row{justify-content:space-between}
+nav{height:76px}
+.brand{font-size:26px;font-weight:760;letter-spacing:-1.2px;gap:9px}
+.brand span{color:#129576}
+button,select,input{color:inherit;font:inherit;cursor:pointer}
+button,select{border:none;background:none;border-radius:10px;font-weight:600;padding:9px 12px}
+button:hover,select:hover{background:#e9f4ef}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #e79242;outline-offset:2px}
+select{background:#edf6f1;font-size:14px}
+.hero{margin:30px 0 24px;position:relative;overflow:hidden;border-radius:24px;background:#daefe5;padding:42px 4%;isolation:isolate}
+.hero svg{position:absolute;right:0;bottom:0;height:100%;max-width:52%;z-index:-1}
+h1{font:500 clamp(36px,4.4vw,56px)/1.04 Georgia,serif;letter-spacing:-2px;margin:13px 0}
+h1 em{color:#08725a}
+p{margin:0;color:#44645c}
+.kicker{font-size:11px;font-weight:750;letter-spacing:1.7px;color:var(--green)}
+.grid{display:grid;grid-template-columns: .92fr 1.08fr;gap:22px;align-items:start}
+form,aside{background:white;border-radius:20px;padding:26px;border:1px solid var(--line);box-shadow:0 4px 12px #153b3005}
+h2{font-size:21px;letter-spacing:-.6px;margin:0}
+small,.sub,footer{color:var(--muted);font-size:13px}
+.sub{margin:4px 0 14px}
+.item{padding:16px 0;border-bottom:1px solid var(--line)}
+.item b{flex:1;font-size:16px}
+.tile{display:grid;place-items:center;background:#e1f5eb;border-radius:13px;width:46px;height:46px}
+.item:nth-child(2) .tile{background:#fff0dc}
+.item:nth-child(3) .tile{background:#edebfa}
+.step{border:1px solid #d7e3dc;border-radius:12px;gap:0}
+.step button{font-size:21px;padding:0;width:38px;height:38px;font-weight:400}
+input{appearance:textfield;border:none;width:32px;text-align:center;font-weight:650;cursor:text}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}
+.primary{background:var(--green);color:white;width:100%;padding:14px;margin-top:22px;border-radius:13px;font-size:16px}
+.primary:hover{background:#104a41}
+.link{color:var(--green);font-size:13px;padding:6px}
+.empty{text-align:center;padding:45px 8px 51px}
+.empty b{display:block;font-size:18px;margin:12px 0 5px}
+.empty p{font-size:14px;max-width:295px;margin:auto}
+article{border-top:1px solid var(--line);padding:18px 0 6px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:10px;margin:14px 0 8px}
+section{background:#f6f6f1;border-radius:14px;padding:14px;font-size:13px}
+section:first-child{background:#e6f5eb}
+section strong{display:block;font-size:29px;letter-spacing:-1px;margin:3px 0}
+section .row{padding:4px 0;gap:4px}
+.saving{color:var(--green);font-size:13px;font-weight:600}
+footer{padding:21px 0 36px;text-align:center}
+#error{color:#a6321d}
+#error:not(:empty){padding-top:12px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.hero p{max-width:48%}.hero svg{height:auto;width:52%}}
+@media(max-width:600px){nav{height:65px}.brand{font-size:21px}.actions{gap:3px}select{font-size:12px;padding:9px 4px}.hero{margin:16px 0;padding:23px 20px 130px}.hero svg{width:280px;max-width:100%;height:138px}.hero p{max-width:none;font-size:14px}form,aside{padding:18px}.grid{gap:14px}.item{gap:8px}.tile{width:36px;height:40px}.step button{width:32px}.empty{padding:22px 0}h2{font-size:19px}.row{flex-wrap:wrap}}
 </style>
-<main><header><strong>✚ Nirva24</strong><small>KEN­GERI · FICTIONAL DATA</small></header>
-<h1>Compare your medicine list</h1>
-<p>Try one pack of each product. Compare the price of one stop with two. Travel costs are excluded.</p>
-<div class="row"><div><button onclick="login('Mira')">Try as Mira</button> <button onclick="login('Dev')">Try as Dev</button></div><span id="account">Choose a demo profile</span></div>
-<p role="alert" id="error"></p>
-<div id="panel" hidden>
-<form><div class="row" id="items"></div><p>Enter 0 to skip an item. Use fictional products only.</p><button>Compare prices</button></form>
-<div class="row"><h2>My Enquiries</h2><button onclick="refresh()">Refresh</button><button onclick="logout()">Sign out</button></div>
-<small>Simulated replies can change. Quotes older than 5 minutes need a recheck. No pharmacy is contacted.</small>
-<div id="results" aria-live="polite"></div></div></main>
+<header><nav>
+<div class="brand"><svg width="34" height="36" viewBox="0 0 36 38" aria-hidden="true"><rect width="36" height="36" rx="12" fill="#086956"/><path d="M18 8v20M8 18h20" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="26" cy="10" r="4" fill="#ffd38a"/></svg><div>Nirva<span>24</span></div></div>
+<div class="actions"><select id="profile" aria-label="Demo profile"><option value="">Demo profile</option><option value="Mira">Mira · Demo</option><option value="Dev">Dev · Demo</option></select><button class="link" id="logout">Sign out</button></div>
+</nav></header>
+<main>
+<div class="hero">
+<div class="kicker">KENGERI &nbsp; / &nbsp; BENGALURU</div>
+<h1>Compare prices.<br><em>Plan your stops.</em></h1>
+<p>See how much you could save with one extra stop.</p>
+<svg viewBox="0 0 520 260" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<circle cx="335" cy="115" r="94" fill="#ffdb92"/>
+<path fill="white" opacity=".75" d="M80 76q4-15 19-14a21 21 0 0 1 40 4q16-3 19 10zM402 50q5-12 15-10a17 17 0 0 1 32 2q15-2 17 8z"/>
+<path fill="#aad9c2" d="M0 260Q75 70 229 157T520 92V260"/>
+<path fill="#71b399" d="M48 260Q135 166 260 195T520 123V260"/>
+<g id="tree"><ellipse cx="463" cy="145" rx="28" ry="65" fill="#167963"/><path d="M463 125v96m0-44 14-20m-14 4-12-15" fill="none" stroke="#104d41" stroke-width="4" stroke-linecap="round"/></g>
+<use href="#tree" transform="translate(-197 44) scale(.8)"/>
+<use href="#tree" transform="translate(177 69) scale(.7)"/>
+<path fill="#44957b" d="M0 260q126-65 266-50t254-17v67"/>
+<path fill="#ffefcd" d="M90 260q35-24 132-28t105-21h32q-6 22-90 30t-80 19"/>
+<path fill="#fffcf1" d="M222 95h166v122H222z"/>
+<path fill="#efbc85" d="M388 95h42v122h-42z"/>
+<rect x="215" y="84" width="222" height="16" rx="4" fill="#134f46"/>
+<rect x="235" y="146" width="67" height="53" rx="3" fill="#8bcaba"/>
+<path d="M268 146v53m-33-23h67" stroke="#fdf8ec" stroke-width="5"/>
+<path d="M320 217v-71h53v71" fill="#175f55"/>
+<path d="M327 153h39v34h-39z" fill="#93d7c4"/>
+<circle cx="359" cy="199" r="3" fill="#ffdc87"/>
+<path d="M219 111h172l9 24H210z" fill="#fcf1cc"/>
+<path d="M219 111h19l-6 24h-22zm38 0h19l-2 24h-21zm38 0h20v24h-20zm40 0h19l4 24h-21zm38 0h18l9 24h-22z" fill="#ed815d"/>
+<circle cx="305" cy="80" r="29" fill="#fffaf0" stroke="#1c705c" stroke-width="5"/>
+<path d="M305 65v30m-15-15h30" stroke="#118064" stroke-width="10"/>
+<path fill="#075c4d" d="M128 143q-32-33-32-51a32 32 0 0 1 64 0q0 18-32 51"/>
+<circle cx="128" cy="92" r="13" fill="#fff3d7"/>
+<path d="M128 152c0 64 94 15 75 58" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>
+<path fill="#125846" d="M360 260q4-32 43-27 5-40 40-27 31-46 77-16v70"/>
+</svg></div>
+<div class="grid">
+<form><div class="row"><h2>Medicine list</h2><button type="reset" class="link">Reset</button></div>
+<div class="sub">Choose packs per product. Set to 0 to skip.</div><div id="items"></div>
+<button class="primary" id="go">Compare prices &nbsp; →</button><p role="alert" id="error"></p></form>
+<aside><div class="row"><h2>My enquiries</h2><button class="link" id="refresh">↻ &nbsp;Refresh</button></div>
+<div class="sub">Quotes are valid for 5 minutes. Travel costs excluded.</div>
+<div id="results" aria-live="polite"></div></aside>
+</div><footer>Demo only · All products, pharmacies and prices are fictional. No pharmacy is contacted.</footer></main>
 <script>
 const el=id=>document.getElementById(id)
-let active='',rows=[],version=0
-for(const item of 'ABC')el('items').innerHTML+='<label>Product '+item+'<input type="number" required min="0" max="9" value="1"></label>'
+const icons=[
+'<g transform="rotate(40 16 16)"><rect x="9" y="2" width="14" height="28" rx="7" fill="#149573"/><path d="M9 16h14v7a7 7 0 0 1-14 0z" fill="white"/><rect x="9" y="2" width="14" height="28" rx="7" fill="none" stroke="#08715d" stroke-width="2"/></g>',
+'<rect x="7" y="8" width="18" height="22" rx="5" fill="#e89546"/><rect x="9" y="2" width="14" height="6" rx="2" fill="#ac5c2d"/><path fill="white" d="M7 14h18v10H7z"/><path stroke="#be6426" stroke-width="2" d="M16 16v6m-3-3h6"/>',
+'<circle cx="16" cy="17" r="13" fill="#8267b1"/><circle cx="16" cy="14" r="12" fill="#b3a0de"/><path d="M7 23 25 5" stroke="white" stroke-width="3"/>']
+for(const [i,item] of [...'ABC'].entries()){
+  const line=document.createElement('div')
+  line.className='item'
+  line.innerHTML=`<span class="tile"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">${icons[i]}</svg></span><b>Product ${item}</b><div class="step"><button type="button" aria-label="Remove one ${item}">−</button><input aria-label="Product ${item} packs" type="number" required min="0" max="9" value="1"><button type="button" aria-label="Add one ${item}">+</button></div>`
+  const field=line.querySelector('input')
+  line.querySelectorAll('button').forEach((button,n)=>button.onclick=()=>n?field.stepUp():field.stepDown())
+  el('items').append(line)
+}
+let active='',version=0,rows=[],nextExpiry
+function empty(title,message){
+  el('results').innerHTML=`<div class="empty"><svg width="100" height="88" viewBox="0 0 100 88" aria-hidden="true"><circle cx="50" cy="45" r="41" fill="#edf6ef"/><g transform="rotate(-9 50 44)"><rect x="27" y="14" width="47" height="60" rx="7" fill="white" stroke="#73a994" stroke-width="2"/><rect x="39" y="10" width="23" height="10" rx="4" fill="#44977a"/><path d="M37 33h26M37 43h20M37 53h12" stroke="#9ac8b3" stroke-width="4" stroke-linecap="round"/></g><circle cx="68" cy="56" r="14" stroke="#196e5a" stroke-width="4" fill="#ffdfa0"/><path d="M79 67l10 10" stroke="#196e5a" stroke-width="6" stroke-linecap="round"/></svg><b>${title}</b><p>${message}</p></div>`
+}
 async function api(path,data){
   el('error').textContent=''
   try{
     const response=await fetch(path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
-    if(response.status===401)clearProfile()
     if(!response.ok)throw Error()
     return await response.json()
-  }catch{el('error').textContent='Unable to update. Check your profile and quantities. Previous results may be outdated.';return null}
-}
-function clearProfile(){
-  version++;active='';rows=[];el('results').replaceChildren();el('panel').hidden=true;el('account').textContent='Choose a demo profile'
+  }catch{el('error').textContent='Unable to update. Check your demo profile and try again.'}
 }
 async function login(name){
-  clearProfile()
-  if(await api('/demo',{name})){
-    active=name;el('account').textContent='Demo · '+name;el('panel').hidden=false;refresh()
-  }
+  version++;active='';rows=[];clearTimeout(nextExpiry)
+  el('profile').disabled=el('go').disabled=el('refresh').disabled=true
+  el('logout').hidden=true
+  empty('Choose a profile','Select Mira or Dev in the top menu to compare prices.')
+  if(name&&await api('/demo',{name})){
+    active=name
+    await refresh()
+    el('logout').hidden=false
+    el('go').disabled=el('refresh').disabled=false
+  }else if(!name) await api('/logout',{})
+  el('profile').value=active
+  el('profile').disabled=false
 }
-function logout(){clearProfile();api('/logout',{})}
+el('profile').onchange=e=>login(e.target.value)
+el('logout').onclick=()=>login('')
+el('refresh').onclick=()=>refresh()
 async function refresh(){
   const current=++version
   const list=await api('/me/enquiries')
-  if(list&&current===version){rows=list;render()}
+  if(current!==version)return
+  if(list){rows=list;render()}
+  else empty('Couldn’t load enquiries','Refresh to try again.')
 }
 document.querySelector('form').onsubmit=async event=>{
   event.preventDefault()
   const qty=Array.from(document.querySelectorAll('input'),x=>Number(x.value))
   if(!qty.some(Boolean)){el('error').textContent='Choose at least one pack.';return}
-  if(await api('/enquiries',{qty}))refresh()
+  el('go').disabled=true
+  if(await api('/enquiries',{qty})){
+    await refresh()
+    if(innerWidth<850)document.querySelector('aside').scrollIntoView({block:'start'})
+  }
+  el('go').disabled=!active
 }
 function render(){
+  clearTimeout(nextExpiry)
   const box=el('results')
-  box.textContent=rows.length?'':'No enquiries yet. Compare a list above.'
+  box.replaceChildren()
+  if(!rows.length)return empty('No enquiries yet','Compare your list to see prices and pharmacy options here.')
+  let delay=Infinity
   for(const row of rows){
     const card=document.createElement('article')
-    const stale=Date.now()-row.time>=300000
+    const remaining=row.time+300000-Date.now()
+    if(remaining>0)delay=Math.min(delay,remaining)
+    const best=row.plans[0]
     const fewest=Math.min(...row.plans.map(p=>p.stops))
-    const shown=[...new Set([row.plans[0],row.plans.find(p=>p.stops===fewest)])].filter(Boolean)
-    card.innerHTML='<b>'+row.qty.map((n,i)=>n?'ABC'[i]+' × '+n:'').filter(Boolean).join(' · ')+'</b> · '+new Date(row.time).toLocaleString()+
-      (stale?'<p>Recheck needed</p>':shown.map((p,i)=>'<section><div class="row"><b>'+(i?'Fewest stops':'Lowest total')+' · '+p.stops+' stop(s)</b><strong>₹'+p.total+'</strong></div>'+p.lines.map(l=>l.shop+' · Product '+l.item+' · ₹'+l.cost).join('<br>')+'</section>').join(''))
+    const direct=row.plans.find(p=>p.stops===fewest)
+    const shown=[...new Set([best,direct])].filter(Boolean)
+    const label=row.qty.map((n,i)=>n?'ABC'[i]+' × '+n:'').filter(Boolean).join(' · ')
+    const date=new Date(row.time).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})
+    card.innerHTML=`<div class="row"><b>${label}</b><small>${date}</small></div>`
+    if(remaining<=0)card.innerHTML+='<p>Quote outdated · Recheck for current prices.</p>'
+    else if(!best)card.innerHTML+='<p>No complete match found.</p>'
+    else card.innerHTML+='<div class="plans">'+shown.map((p,i)=>`<section><b>${i?'Fewest stops':'Lowest total'} · ${p.stops} stop${p.stops===1?'':'s'}</b><strong>₹${p.total}</strong>${p.lines.map(l=>`<div class="row"><span>${l.shop} · Product ${l.item}</span><b>₹${l.cost}</b></div>`).join('')}</section>`).join('')+'</div>'
+    const bar=document.createElement('div')
+    bar.className='row'
+    bar.innerHTML='<span class="saving">'+(remaining>0&&direct&&direct.total>best.total?'Save ₹'+(direct.total-best.total)+' with an extra stop':'')+'</span>'
     const button=document.createElement('button')
+    button.className='link'
     button.textContent='Recheck prices'
     button.onclick=async()=>{button.disabled=true;if(await api('/me/enquiries/'+row.id+'/recheck',{}))await refresh();button.disabled=false}
-    card.append(button);box.append(card)
+    bar.append(button);card.append(bar);box.append(card)
   }
+  if(isFinite(delay))nextExpiry=setTimeout(render,delay+25)
 }
-setInterval(()=>{if(active&&rows.some(r=>Date.now()-r.time>=300000)&&rows.filter(r=>Date.now()-r.time>=300000).length!==el('results').querySelectorAll('article p').length)render()},1000)
+login('Mira')
 </script></html>

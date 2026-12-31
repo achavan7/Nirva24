@@ -11,7 +11,7 @@ node --test demo.test.mjs
 node server.mjs
 ```
 
-Open [the demo](http://127.0.0.1:8788). Choose Mira, leave all three quantities at one and click **Compare prices**. Switch to Dev to see a separate history. Return to Mira and use **Recheck prices** to simulate a new reply. Restarting the server clears all history.
+Open [the demo](http://127.0.0.1:8788). Mira is selected by default. Leave all three quantities at one and click **Compare prices**. Use the profile menu to switch to Dev to see a separate history. Return to Mira and use **Recheck prices** to simulate a new reply. Restarting the server clears all history.
 
 **Demo limits.** Anyone can select either fictional profile. Never enter personal data. Prices are fixed, fees are zero, and the five-minute freshness rule is illustrative. There is no real pharmacy connection, delivery or stock guarantee. The design documents describe the broader target.
 
