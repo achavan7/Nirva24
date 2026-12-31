@@ -1,4 +1,4 @@
-# Architecture and data
+# Nirva24 | Architecture and data
 
 The local demo uses server.mjs, index.html and in-memory profile histories. POST /demo selects a fictional profile. POST /enquiries compares simulated quotes immediately. GET /me/enquiries and its detail route scope reads to the chosen profile. POST /me/enquiries/:id/recheck repeats the simulation. The UI flags quotes after five minutes. Pagination, staff roles, real authentication and database tables below are planned.
 

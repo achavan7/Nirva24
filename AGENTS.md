@@ -1,4 +1,4 @@
-# Instructions for coding assistants
+# Nirva24 | Instructions for coding assistants
 
 Read README.md, AI_CONTEXT.md, docs/PROGRESS.md and the relevant design files before editing. Explain conflicts, plan substantial changes and preserve unrelated work. Ask before changing dependencies or the stack. Stay within the requested project phase.
 

@@ -1,4 +1,4 @@
-# Progress
+# Nirva24 | Progress
 
 31 December 2026 · Prototype added after planning. Four tests pass with node --test demo.test.mjs. Browser check showed ₹110 across two shops and ₹125 at one. Real shop replies, durable accounts, calling and field trials remain open. Earlier notes describe prior milestones.
 

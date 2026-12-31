@@ -1,4 +1,4 @@
-# Medicine Pickup | Find and compare nearby medicines
+# Nirva24 | Find and compare nearby medicines
 
 Search participating areas across India at any hour. Pharmacy opening hours and responses vary. The service helps people compare reported availability, decide whom to call and choose where to go. A reply describes stock at a particular time. It can change before arrival.
 
@@ -38,7 +38,7 @@ Use these prompts one at a time. Ask for a specific past experience before descr
 Record anonymous observations, including cases where calling worked better. Do not collect prescriptions or health histories.
 
 ## Status
-Local prototype with fictional inventory. No field study or live coverage. Medicine Pickup is a working title.
+Local prototype with fictional inventory. No field study or live coverage.
 
 
 ## Step 2 · Complete-list comparison

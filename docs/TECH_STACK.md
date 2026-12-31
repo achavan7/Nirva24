@@ -1,4 +1,4 @@
-# Technology comparison
+# Nirva24 | Technology comparison
 
 The running demo uses Node HTTP and plain browser JavaScript for a dependency-free local trial. The table below compares future options.
 

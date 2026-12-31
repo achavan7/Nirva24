@@ -1,4 +1,4 @@
-# Project context
+# Nirva24 | Project context
 
 People across India can search by state, city and locality. A signed-in customer asks open participating pharmacies about exact products, compares reported prices across one or two stops, then calls or rechecks. A reply is a timestamped observation. Stock may change.
 

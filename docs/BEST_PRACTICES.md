@@ -1,4 +1,4 @@
-# Engineering practices
+# Nirva24 | Engineering practices
 
 Run node --test demo.test.mjs for local comparison and API tests. The following practices also cover the planned full application.
 

@@ -1,4 +1,4 @@
-# Requirements for medicine pickup
+# Nirva24 | Requirements
 
 These are target acceptance criteria. The current prototype demonstrates parts of FR-04, FR-13, FR-14, FR-16, FR-20 and FR-21 with simulated responses. See the [README](../README.md) for limits.
 
