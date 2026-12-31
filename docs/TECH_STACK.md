@@ -1,5 +1,7 @@
 # Technology comparison
 
+The running demo uses Node HTTP and plain browser JavaScript for a dependency-free local trial. The table below compares future options.
+
 Proposals from the project interview, pending team review.
 
 | Layer | Need | Options | Proposal | Cost |

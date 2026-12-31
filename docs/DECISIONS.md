@@ -1,5 +1,7 @@
 # Decision log
 
+D07 · 31 December 2026 · Prototype choice. Use Node HTTP, plain JavaScript and synthetic data to test comparison and enquiry history locally. Revisit the proposed stack before adding persistent user accounts.
+
 ## D06 · Enquiries and comparison
 31 Dec 2026 · Project owner · Accepted
 

@@ -2,6 +2,19 @@
 
 Search participating areas across India at any hour. Pharmacy opening hours and responses vary. The service helps people compare reported availability, decide whom to call and choose where to go. A reply describes stock at a particular time. It can change before arrival.
 
+## Run the prototype
+
+Use Node.js 22. No packages or database setup required. From the repository folder run:
+
+```sh
+node --test demo.test.mjs
+node server.mjs
+```
+
+Open [the demo](http://127.0.0.1:8788). Choose Mira, leave all three quantities at one and click **Compare prices**. Switch to Dev to see a separate history. Return to Mira and use **Recheck prices** to simulate a new reply. Restarting the server clears all history.
+
+**Demo limits.** Anyone can select either fictional profile. Never enter personal data. Prices are fixed, fees are zero, and the five-minute freshness rule is illustrative. There is no real pharmacy connection, delivery or stock guarantee. The design documents describe the broader target.
+
 ## Example
 At 10 pm you send a list of three fictional products. Two shops together quote ₹110. A single shop quotes ₹125. Is saving ₹15 worth another stop? Check when each shop replied. If a price or quantity is outdated, ask again or call the shop before travelling. Sending an enquiry never changes inventory.
 
@@ -25,7 +38,7 @@ Use these prompts one at a time. Ask for a specific past experience before descr
 Record anonymous observations, including cases where calling worked better. Do not collect prescriptions or health histories.
 
 ## Status
-Planning only. No application, real inventory, field study or live coverage. Medicine Pickup is a working title.
+Local prototype with fictional inventory. No field study or live coverage. Medicine Pickup is a working title.
 
 
 ## Step 2 · Complete-list comparison

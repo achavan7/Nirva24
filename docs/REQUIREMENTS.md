@@ -1,5 +1,7 @@
 # Requirements for medicine pickup
 
+These are target acceptance criteria. The current prototype demonstrates parts of FR-04, FR-13, FR-14, FR-16, FR-20 and FR-21 with simulated responses. See the [README](../README.md) for limits.
+
 ## Step 2 · Who does what?
 
 The customer builds a list, compares offers and chooses shops. The pharmacist reports quantities and prices. The administrator controls shop participation. The system routes enquiries, combines replies and flags outdated prices. The system is automation, not a fourth login role.

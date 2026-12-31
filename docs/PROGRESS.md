@@ -1,5 +1,7 @@
 # Progress
 
+31 December 2026 · Prototype added after planning. Four tests pass with node --test demo.test.mjs. Browser check showed ₹110 across two shops and ₹125 at one. Real shop replies, durable accounts, calling and field trials remain open. Earlier notes describe prior milestones.
+
 ## 31 December 2026 · Enquiry-only scope
 - Updated all ten documents under D06. FR-04 now covers My Enquiries. The proposed journey ends in comparison, calling or rechecking.
 - Kept the numbering for class exercises. FR-03, FR-05, FR-09, FR-10, FR-13 and FR-21 now cover single-shop enquiries, calls, availability replies, corrections, outdated information and rechecks respectively.

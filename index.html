@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicine Pickup · Local demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6ef;color:#153c36;font:16px/1.55 system-ui}main{max-width:880px;margin:auto;padding:24px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #cad8cf;padding-bottom:18px}h1{font:normal clamp(34px,6vw,58px)/1.1 Georgia;margin:36px 0 10px}
+article,form{background:white;padding:22px;margin:18px 0;border:1px solid #d5e1d8;border-radius:18px}
+label{flex:1;min-width:115px;font-weight:600}input{width:100%;margin-top:6px}
+button,input{font:inherit;border:1px solid #b4ccc1;border-radius:10px;padding:10px 14px}button{background:#155e50;color:white;cursor:pointer}button:hover{background:#093b31}
+small{color:#49645c}section{padding:14px 0;border-top:1px solid #dae6df;margin-top:14px}strong{font-size:21px}#error{color:#992821}
+</style>
+<main><header><strong>✚ Medicine Pickup</strong><small>KEN­GERI · FICTIONAL DATA</small></header>
+<h1>Compare your medicine list</h1>
+<p>Try one pack of each product. Compare the price of one stop with two. Travel costs are excluded.</p>
+<div class="row"><div><button onclick="login('Mira')">Try as Mira</button> <button onclick="login('Dev')">Try as Dev</button></div><span id="account">Choose a demo profile</span></div>
+<p role="alert" id="error"></p>
+<div id="panel" hidden>
+<form><div class="row" id="items"></div><p>Enter 0 to skip an item. Use fictional products only.</p><button>Compare prices</button></form>
+<div class="row"><h2>My Enquiries</h2><button onclick="refresh()">Refresh</button><button onclick="logout()">Sign out</button></div>
+<small>Simulated replies can change. Quotes older than 5 minutes need a recheck. No pharmacy is contacted.</small>
+<div id="results" aria-live="polite"></div></div></main>
+<script>
+const el=id=>document.getElementById(id)
+let active='',rows=[],version=0
+for(const item of 'ABC')el('items').innerHTML+='<label>Product '+item+'<input type="number" required min="0" max="9" value="1"></label>'
+async function api(path,data){
+  el('error').textContent=''
+  try{
+    const response=await fetch(path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
+    if(response.status===401)clearProfile()
+    if(!response.ok)throw Error()
+    return await response.json()
+  }catch{el('error').textContent='Unable to update. Check your profile and quantities. Previous results may be outdated.';return null}
+}
+function clearProfile(){
+  version++;active='';rows=[];el('results').replaceChildren();el('panel').hidden=true;el('account').textContent='Choose a demo profile'
+}
+async function login(name){
+  clearProfile()
+  if(await api('/demo',{name})){
+    active=name;el('account').textContent='Demo · '+name;el('panel').hidden=false;refresh()
+  }
+}
+function logout(){clearProfile();api('/logout',{})}
+async function refresh(){
+  const current=++version
+  const list=await api('/me/enquiries')
+  if(list&&current===version){rows=list;render()}
+}
+document.querySelector('form').onsubmit=async event=>{
+  event.preventDefault()
+  const qty=Array.from(document.querySelectorAll('input'),x=>Number(x.value))
+  if(!qty.some(Boolean)){el('error').textContent='Choose at least one pack.';return}
+  if(await api('/enquiries',{qty}))refresh()
+}
+function render(){
+  const box=el('results')
+  box.textContent=rows.length?'':'No enquiries yet. Compare a list above.'
+  for(const row of rows){
+    const card=document.createElement('article')
+    const stale=Date.now()-row.time>=300000
+    const fewest=Math.min(...row.plans.map(p=>p.stops))
+    const shown=[...new Set([row.plans[0],row.plans.find(p=>p.stops===fewest)])].filter(Boolean)
+    card.innerHTML='<b>'+row.qty.map((n,i)=>n?'ABC'[i]+' × '+n:'').filter(Boolean).join(' · ')+'</b> · '+new Date(row.time).toLocaleString()+
+      (stale?'<p>Recheck needed</p>':shown.map((p,i)=>'<section><div class="row"><b>'+(i?'Fewest stops':'Lowest total')+' · '+p.stops+' stop(s)</b><strong>₹'+p.total+'</strong></div>'+p.lines.map(l=>l.shop+' · Product '+l.item+' · ₹'+l.cost).join('<br>')+'</section>').join(''))
+    const button=document.createElement('button')
+    button.textContent='Recheck prices'
+    button.onclick=async()=>{button.disabled=true;if(await api('/me/enquiries/'+row.id+'/recheck',{}))await refresh();button.disabled=false}
+    card.append(button);box.append(card)
+  }
+}
+setInterval(()=>{if(active&&rows.some(r=>Date.now()-r.time>=300000)&&rows.filter(r=>Date.now()-r.time>=300000).length!==el('results').querySelectorAll('article p').length)render()},1000)
+</script></html>

@@ -1,5 +1,7 @@
 # Four-week roadmap
 
+The local prototype demonstrates a subset of the planned release. The schedule below is a proposal.
+
 ## Foundation
 - [x] Document the multi-state audience, enquiry flow and private history.
 - [x] Compare design options and map each requirement to a week.
